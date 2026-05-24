@@ -67,6 +67,7 @@
       box-shadow: 0 10px 30px color-mix(in srgb, var(--primary) 30%, transparent 70%);
       flex: 0 0 auto;
     }
+    .brand > div { min-width: 0; overflow: hidden; }
     .brand h1 { font-size: 16px; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brand p { font-size: 12px; margin: 0; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px; }
     .nav-links { display: none; gap: 18px; font-size: 14px; font-weight: 700; color: var(--muted); }
@@ -90,6 +91,16 @@
     .btn.secondary { background: var(--secondary); box-shadow: 0 12px 26px color-mix(in srgb, var(--secondary) 22%, transparent 78%); }
     .btn.ghost { background: var(--card); color: var(--text); box-shadow: none; border: 1px solid var(--line); }
     .btn.disabled { pointer-events: none; opacity: .55; filter: grayscale(.5); }
+    #navWhatsapp {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      line-height: 1;
+      padding: 10px 14px;
+      font-size: 14px;
+      max-width: 112px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
     .hero { padding: 34px 0 22px; overflow: hidden; }
     .hero-grid { display: grid; gap: 24px; align-items: center; }
@@ -262,6 +273,22 @@
 
     .empty { color: var(--muted); padding: 18px; border: 1px dashed var(--line); border-radius: var(--radius); background: var(--card); }
 
+
+    @media (max-width: 480px) {
+      .container { width: min(1120px, calc(100% - 24px)); }
+      .nav { gap: 8px; padding: 10px 0; }
+      .brand { flex: 1 1 auto; gap: 8px; overflow: hidden; }
+      .logo { width: 40px; height: 40px; border-radius: 14px; font-size: 14px; }
+      .brand h1 { font-size: 15px; max-width: 150px; }
+      .brand p { font-size: 11px; max-width: 145px; }
+      #navWhatsapp { padding: 9px 12px; font-size: 13px; max-width: 96px; }
+    }
+
+    @media (max-width: 360px) {
+      .brand p { display: none; }
+      .brand h1 { max-width: 150px; }
+      #navWhatsapp { padding: 8px 10px; font-size: 12px; max-width: 82px; }
+    }
     @media (min-width: 720px) {
       .nav-links { display: flex; }
       .brand p { max-width: 320px; }
